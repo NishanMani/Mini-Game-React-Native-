@@ -1,7 +1,10 @@
 import {useState} from 'react';
-import { TextInput, View, StyleSheet, Alert } from 'react-native';
-import PrimaryButton from '../../components/PrimaryButton';
-import Colors from '../constants/colors';
+import { TextInput, View, StyleSheet, Aler,Text } from 'react-native';
+import PrimaryButton from '../../components/ui/PrimaryButton';
+import Colors from '../../constants/colors';
+import Title from '../../components/ui/Title';
+import Card from '../../components/ui/Card';
+import InstructionText from '../../components/ui/InstructionText';
 
 
 function StartGameScreen({onPickNumber}){
@@ -30,7 +33,10 @@ function StartGameScreen({onPickNumber}){
       
 
     return  (
-    <View style={styles.inputContainer}>
+    <View style={styles.rootContainer}>
+      <Title>Guess My Number</Title>
+  <Card>
+      <InstructionText style={styles.instructionText}>Enter a Number</InstructionText>
         <TextInput style={styles.numberInput}
          maxLength={2}
           keyboardType='number-pad'
@@ -49,6 +55,7 @@ function StartGameScreen({onPickNumber}){
     </View>
 </View>
 
+    </Card>
     </View>
     )
 }
@@ -56,10 +63,15 @@ function StartGameScreen({onPickNumber}){
 export default StartGameScreen;
 
 const styles = StyleSheet.create({
+  rootContainer: {
+    flex: 1,
+    marginTop: 100,
+    alignItems: 'center',
+  },
   inputContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 100,
+    marginTop: 36,
     marginHorizontal: 24,
     padding: 16,
     backgroundColor: Colors.primary800,
@@ -70,14 +82,18 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     shadowOpacity: 0.25,
   },
+  instructionText: {
+    color: Colors.accent500,
+    fontSize: 24,
+  },
 
   numberInput: {
     height: 55,
     width: 50,
     fontSize: 32,
-    borderBottomColor: '#ddb52f',
+    borderBottomColor: Colors.accent500,
     borderBottomWidth: 2,
-    color: '#ddb52f',
+    color: Colors.accent500,
     marginVertical: 8,
     fontWeight: 'bold',
     textAlign: 'center',
