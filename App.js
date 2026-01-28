@@ -16,12 +16,11 @@ export default function App() {
   function pickedNumberHandler(pickedNumber) {
     setUserNumber(pickedNumber);
     setGameIsOver(false);
-    setGuessRounds(0);
   }
 
-  function gameOverHandler(rounds) {
+  function gameOverHandler(numberOfRounds) {
     setGameIsOver(true);
-    setGuessRounds(rounds);
+    setGuessRounds(numberOfRounds);
   }
 
   function startNewGameHandler() {
@@ -31,7 +30,7 @@ export default function App() {
 
   let screen = <StartGameScreen onPickNumber={pickedNumberHandler} />;
 
-  if (userNumber && !gameIsOver) {
+  if (userNumber) {
     screen = (
       <GameScreen
         userNumber={userNumber}
