@@ -50,6 +50,7 @@ export default function App() {
   }
 
   return (
+    
     <LinearGradient
       colors={[Colors.primary600, Colors.accent500]}
       style={styles.rootScreen}
